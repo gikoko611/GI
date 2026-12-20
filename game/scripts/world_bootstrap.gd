@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const HUD_SCRIPT = preload("res://scripts/mobile_hud.gd")
 
 func _ready() -> void:
     _create_environment()
@@ -9,6 +10,11 @@ func _ready() -> void:
     var player := PLAYER_SCENE.instantiate()
     player.position = Vector3(0, 1.1, 5)
     add_child(player)
+    var hud := CanvasLayer.new()
+    hud.name = "MobileHUD"
+    hud.set_script(HUD_SCRIPT)
+    hud.player = player
+    add_child(hud)
     _create_welcome_marker()
 
 func _create_environment() -> void:
