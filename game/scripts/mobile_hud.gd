@@ -55,8 +55,8 @@ func _refresh_direction() -> void:
     for direction in held.values():
         combined += direction
     if is_instance_valid(player):
-        player.set_touch_direction(combined.limit_length(1.0))
+        player.call("set_touch_direction", combined.limit_length(1.0))
 
 func _jump() -> void:
     if is_instance_valid(player):
-        player.request_jump()
+        player.call("request_jump")
