@@ -14,8 +14,26 @@ var camera_pitch: float = -0.22
 @onready var spring_arm: SpringArm3D = $SpringArm3D
 
 func _ready() -> void:
+    _setup_input_actions()
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
     _apply_camera_rotation()
+
+func _setup_input_actions() -> void:
+    var bindings := {
+        "move_left": [KEY_A, KEY_LEFT],
+        "move_right": [KEY_D, KEY_RIGHT],
+        "move_forward": [KEY_W, KEY_UP],
+        "move_back": [KEY_S, KEY_DOWN],
+        "jump": [KEY_SPACE]
+    }
+    for action_name in bindings:
+        if not InputMap.has_action(action_name):
+            InputMap.add_action(action_name)
+        for keycode in bindings[action_name]:
+            var event := InputEventKey.new()
+            event.physical_keycode = keycode
+            if not InputMap.action_has_event(action_name, event):
+                InputMap.action_add_event(action_name, event)
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -29,8 +47,7 @@ func _physics_process(delta: float) -> void:
     if not is_on_floor():
         velocity.y -= gravity * delta
     var keyboard := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-    var direction_2d := keyboard + touch_direction
-    direction_2d = direction_2d.limit_length(1.0)
+    var direction_2d := (keyboard + touch_direction).limit_length(1.0)
     var basis := Basis(Vector3.UP, camera_yaw)
     var move_direction := basis * Vector3(direction_2d.x, 0.0, direction_2d.y)
     var target := move_direction * move_speed
