@@ -13,7 +13,7 @@ func _ready() -> void:
     var hud := CanvasLayer.new()
     hud.name = "MobileHUD"
     hud.set_script(HUD_SCRIPT)
-    hud.player = player
+    hud.set("player", player)
     add_child(hud)
     _create_welcome_marker()
 
